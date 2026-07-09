@@ -13,6 +13,10 @@
 | 模式 | 类 | 适用场景 | 核心流程 |
 |------|-----|---------|---------|
 | **Plan-and-Execute** | `PlanSolveHandlerImpl` | 复杂多步骤任务 | PlanningAgent 拆解 → ExecutorAgent 分步执行 → 动态更新 Plan → SummaryAgent 总结 |
+|    |   |      |      |
+|    |   |      |      |
+|    |   |      |      |
+|    |   |      |      |
 | **ReAct** | `ReactHandlerImpl` | 单步直接任务 | ReactImplAgent 思考-行动-观察循环 → SummaryAgent 总结 |
 
 ### 2.2 多智能体协作流程（Plan-and-Execute 模式）
@@ -145,3 +149,18 @@ SummaryAgent（总结层）
 3. **工具体系可插拔**：内置工具 + MCP 协议 + BaseTool 接口，三类工具统一管理
 4. **全链路流式**：SSE + Printer 模式，前端实时可见 Agent 思考和执行过程
 5. **配置驱动**：Prompt、Model、MaxSteps 等全部外部化，无需改代码即可调优
+
+一、30秒电梯演讲 — 一句话定义项目定位和核心数据
+
+二、核心功能 — 双模式引擎（Plan-Execute / ReAct）、多智能体协作流程、可插拔工具体系、全链路SSE流式输出
+
+三、5个技术难点深度解析（含面试话术）：
+
+多层多模式思考协调 — PlanningAgent与ExecutorAgent的Plan-Memory隔离、动态Plan更新、并发task执行
+跨Agent Memory管理 — 并发隔离+合并、maxObserve截断、clearToolContext清理、双协议兼容
+工具动态进化（数字员工） — 隐性原子工具拆解+LLM重组，而非从零生成
+SOP召回与领域知识注入 — SopRecallService + Prompt占位符注入
+全链路SSE流式输出 — SSEPrinter + EventResult状态机 + 心跳保活
+四、与传统项目对比 — 与LangChain/Dify/OpenManus/Coze的7维度对比表，以及与OpenManus和Dify的深度区别话术
+
+五、架构亮点总结 — 抽象层级、策略模式、可插拔工具、全链路流式、配置驱动
